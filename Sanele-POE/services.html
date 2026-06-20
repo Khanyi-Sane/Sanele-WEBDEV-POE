@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Explore HustleHive services: side hustle discovery, freelance opportunities, and part-time jobs to help students earn while studying."
+    />
+    <meta
+      name="keywords"
+      content="services, side hustles, freelance jobs, part-time work, tutoring, design, web development, content creation"
+    />
+    <title>HustleHive - Services</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      /* GALLERY LIGHTBOX */
+      .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin: 30px 0;
+      }
+
+      .gallery-item {
+        position: relative;
+        cursor: pointer;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: 0.3s ease;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(79, 172, 254, 0.2);
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .gallery-item:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(79, 172, 254, 0.3);
+      }
+
+      .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .gallery-item-placeholder {
+        font-size: 3rem;
+        color: #7dd3fc;
+      }
+
+      /* LIGHTBOX */
+      .lightbox {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 2500;
+        background: rgba(0, 0, 0, 0.95);
+        padding: 20px;
+        overflow: auto;
+      }
+
+      .lightbox.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .lightbox-content {
+        position: relative;
+        max-width: 90%;
+        max-height: 80vh;
+      }
+
+      .lightbox-image {
+        width: 100%;
+        height: auto;
+        border-radius: 12px;
+      }
+
+      .lightbox-close {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        border-radius: 8px;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.3s ease;
+      }
+
+      .lightbox-close:hover {
+        background: rgba(239, 68, 68, 0.3);
+      }
+
+      .hamburger {
+        position: fixed;
+        top: 22px;
+        right: 30px;
+        z-index: 9999;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 10px 12px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        transition: 0.3s ease;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: white;
+        border-radius: 4px;
+        transition: 0.3s ease;
+      }
+
+      .hamburger:hover {
+        background: rgba(79, 172, 254, 0.2);
+        box-shadow: 0 0 15px rgba(79, 172, 254, 0.3);
+      }
+
+      .side-nav {
+        position: fixed;
+        top: 0;
+        right: -280px;
+        width: 260px;
+        height: 100%;
+        z-index: 9998;
+        background: rgba(6, 18, 31, 0.98);
+        backdrop-filter: blur(20px);
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 80px 30px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+      }
+
+      .side-nav.open {
+        right: 0;
+      }
+
+      .side-nav a {
+        color: #e2e8f0;
+        text-decoration: none;
+        font-size: 1.1rem;
+        font-weight: 500;
+        padding: 14px 20px;
+        border-radius: 14px;
+        transition: 0.3s ease;
+        border: 1px solid transparent;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .side-nav a:hover {
+        background: rgba(79, 172, 254, 0.12);
+        border: 1px solid rgba(79, 172, 254, 0.3);
+        color: #7dd3fc;
+        padding-left: 28px;
+        box-shadow: 0 0 15px rgba(79, 172, 254, 0.2);
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        padding: 8px 13px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .close-btn:hover {
+        background: rgba(239, 68, 68, 0.2);
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9997;
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      .overlay.active {
+        display: block;
+      }
+
+      nav {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>HustleHive</h1>
+      <p>Your Hub for Student Side Hustles</p>
+    </header>
+
+    <button class="hamburger" id="hamburgerBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="side-nav" id="sideNav">
+      <button class="close-btn" id="closeBtn">✕</button>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="enquires.html">Enquiry</a>
+      <a href="services.html">Services</a>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+      <section>
+        <h2>Our Services</h2>
+
+        <h3>1. Side Hustle Discovery</h3>
+        <p>
+          Helping students discover profitable side hustles that fit their
+          skills, interests, and schedules.
+        </p>
+        <ul>
+          <li>Tutoring</li>
+          <li>Graphic Design</li>
+          <li>Social Media Management</li>
+          <li>Content Creation</li>
+          <li>Photography</li>
+          <li>Selling products online</li>
+        </ul>
+
+        <h3>2. Freelance Opportunities</h3>
+        <p>
+          Connecting students with freelance jobs and remote work opportunities.
+        </p>
+        <ul>
+          <li>Web Development</li>
+          <li>Video Editing</li>
+          <li>Virtual Assistant jobs</li>
+          <li>Writing gigs</li>
+          <li>Logo Design</li>
+          <li>Data capturing</li>
+        </ul>
+
+        <h3>3. Part-Time Job Listings</h3>
+        <p>
+          Providing students with flexible part-time work opportunities while
+          studying.
+        </p>
+        <ul>
+          <li>Retail jobs</li>
+          <li>Restaurant jobs</li>
+          <li>Campus ambassador roles</li>
+          <li>Event staffing</li>
+          <li>Administrative assistant work</li>
+        </ul>
+
+        <h2 style="margin-top: 60px">Gallery</h2>
+        <p>Explore opportunities and see our platform in action:</p>
+        <div class="gallery" id="gallery">
+          <div class="gallery-item" onclick="openLightbox('freelance-work')">
+            <span class="gallery-item-placeholder">💼</span>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('tutoring-session')">
+            <span class="gallery-item-placeholder">📚</span>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('design-work')">
+            <span class="gallery-item-placeholder">🎨</span>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('social-media')">
+            <span class="gallery-item-placeholder">📱</span>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('networking')">
+            <span class="gallery-item-placeholder">🤝</span>
+          </div>
+          <div class="gallery-item" onclick="openLightbox('success-story')">
+            <span class="gallery-item-placeholder">⭐</span>
+          </div>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox">
+          <div class="lightbox-content">
+            <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+            <img
+              id="lightbox-image"
+              class="lightbox-image"
+              src=""
+              alt="Gallery image"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 HustleHive. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const sideNav = document.getElementById("sideNav");
+      const overlay = document.getElementById("overlay");
+      const closeBtn = document.getElementById("closeBtn");
+
+      function openNav() {
+        sideNav.classList.add("open");
+        overlay.classList.add("active");
+      }
+
+      function closeNav() {
+        sideNav.classList.remove("open");
+        overlay.classList.remove("active");
+      }
+
+      hamburgerBtn.addEventListener("click", openNav);
+      closeBtn.addEventListener("click", closeNav);
+      overlay.addEventListener("click", closeNav);
+
+      // GALLERY LIGHTBOX
+      function openLightbox(itemId) {
+        const lightbox = document.getElementById("lightbox");
+        const lightboxImage = document.getElementById("lightbox-image");
+        const images = {
+          "freelance-work":
+            "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%22%234facfe%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2248%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22%3E💼 Freelance Work%3C/text%3E%3C/svg%3E",
+          "tutoring-session":
+            "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%2300f2fe%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2248%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22%3E📚 Tutoring%3C/text%3E%3C/svg%3E",
+          "design-work":
+            "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%227dd3fc%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2248%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22%3E🎨 Graphic Design%3C/text%3E%3C/svg%3E",
+          "social-media":
+            "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%2338bdf8%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2248%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22%3E📱 Social Media%3C/text%3E%3C/svg%3E",
+          networking:
+            "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%222563eb%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2248%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22%3E🤝 Networking%3C/text%3E%3C/svg%3E",
+          "success-story":
+            "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 300%22%3E%3Crect fill=%230ea5e9%22 width=%22400%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 font-size=%2248%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22 fill=%22white%22%3E⭐ Success Stories%3C/text%3E%3C/svg%3E",
+        };
+        lightboxImage.src = images[itemId] || "";
+        lightboxImage.alt = itemId.replace(/-/g, " ");
+        lightbox.classList.add("active");
+      }
+
+      function closeLightbox() {
+        const lightbox = document.getElementById("lightbox");
+        lightbox.classList.remove("active");
+      }
+
+      // Close lightbox when clicking outside the image
+      const lightbox = document.getElementById("lightbox");
+      if (lightbox) {
+        lightbox.addEventListener("click", function (e) {
+          if (e.target === lightbox) {
+            closeLightbox();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

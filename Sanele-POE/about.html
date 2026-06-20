@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Learn about HustleHive's mission to empower students and young entrepreneurs. Discover our vision for innovation, collaboration, and financial independence."
+    />
+    <meta
+      name="keywords"
+      content="about HustleHive, mission, vision, student entrepreneurship, side hustle platform, innovation"
+    />
+    <title>HustleHive - About Us</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      .hamburger {
+        position: fixed;
+        top: 22px;
+        right: 30px;
+        z-index: 9999;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 12px;
+        padding: 10px 12px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        transition: 0.3s ease;
+      }
+
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: white;
+        border-radius: 4px;
+        transition: 0.3s ease;
+      }
+
+      .hamburger:hover {
+        background: rgba(79, 172, 254, 0.2);
+        box-shadow: 0 0 15px rgba(79, 172, 254, 0.3);
+      }
+
+      .side-nav {
+        position: fixed;
+        top: 0;
+        right: -280px;
+        width: 260px;
+        height: 100%;
+        z-index: 9998;
+        background: rgba(6, 18, 31, 0.98);
+        backdrop-filter: blur(20px);
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        padding: 80px 30px 40px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+      }
+
+      .side-nav.open {
+        right: 0;
+      }
+
+      .side-nav a {
+        color: #e2e8f0;
+        text-decoration: none;
+        font-size: 1.1rem;
+        font-weight: 500;
+        padding: 14px 20px;
+        border-radius: 14px;
+        transition: 0.3s ease;
+        border: 1px solid transparent;
+        font-family: "Poppins", sans-serif;
+      }
+
+      .side-nav a:hover {
+        background: rgba(79, 172, 254, 0.12);
+        border: 1px solid rgba(79, 172, 254, 0.3);
+        color: #7dd3fc;
+        padding-left: 28px;
+        box-shadow: 0 0 15px rgba(79, 172, 254, 0.2);
+      }
+
+      .close-btn {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 1.1rem;
+        border-radius: 10px;
+        padding: 8px 13px;
+        cursor: pointer;
+        transition: 0.3s ease;
+      }
+
+      .close-btn:hover {
+        background: rgba(239, 68, 68, 0.2);
+        border-color: rgba(239, 68, 68, 0.4);
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9997;
+        background: rgba(0, 0, 0, 0.5);
+      }
+
+      .overlay.active {
+        display: block;
+      }
+
+      nav {
+        display: none;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>HustleHive</h1>
+      <p>Your Hub for Student Side Hustles</p>
+    </header>
+
+    <button class="hamburger" id="hamburgerBtn">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="side-nav" id="sideNav">
+      <button class="close-btn" id="closeBtn">✕</button>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="enquires.html">Enquiry</a>
+      <a href="services.html">Services</a>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <main>
+      <section>
+        <h2>About Us</h2>
+
+        <h3>History</h3>
+        <p>
+          HustleHive is a startup venture that was funded to meet the growing
+          demand flexible income options among students. The concept was
+          inspired by the dificulties students confront while attempting to
+          locate dependable side gigs while juggling academics and employment
+          obligations. Previously these opportunities were circulated informally
+          via channels such as WhatsApp, which frequently resulted in missed
+          oppurtunities and unstructured communication. HustleHive was created
+          to offer students a centralized and structured platform for
+          conveniently accessing side hustle opportunities to students.
+        </p>
+
+        <h3>Mission</h3>
+        <p>
+          Our mission is to empower students with opportunities that help them
+          grow financially and professionally. This platform will help young
+          entrepreneurs, students, freelancers, and small business owners to
+          grow their ideas and reach more people online. We aim to provide a
+          supportive and creative digital space where users can promote their
+          services, connect with opportunities and build their brands with
+          confidence. HustleHive believes that everyone has potential and our
+          goal is to make it easier for people to turn their skills, talents,
+          and side hustles into successful businesses. Through innovation,
+          teamwork, and accessibility, we strive to empower individuals to
+          achieve their goals and become financially independent.
+        </p>
+
+        <h3>Vision</h3>
+        <p>
+          The vision of HustleHive is to become one of the leading online
+          platforms that supports entrepreneurship and innovation among young
+          people and small businesses. We want to create a future where
+          individuals from different backgrounds have equal opportunities to
+          showcase their talents and succeed in the business world. HustleHive
+          hopes to inspire creativity, encourage collaboration, and build strong
+          community where users can learn, grow and support one another. Our
+          long-term vision is to expand the platform globally and become a
+          trusted hub for hustlers, creators and entrepreneurs everywhere.
+        </p>
+
+        <h3>Goals of HustleHive</h3>
+        <ul>
+          <li>
+            To provide an easy-to-use and user-friendly website for
+            entrepreneurs and freelancers
+          </li>
+          <li>To help users market and advertise their businesses</li>
+          <li>To create networking opportunities between businesses</li>
+          <li>
+            To encourage young people to become innovative and independent
+          </li>
+          <li>
+            To increase awareness of small businesses and help them reach a
+            larger audience
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 HustleHive. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+      const hamburgerBtn = document.getElementById("hamburgerBtn");
+      const sideNav = document.getElementById("sideNav");
+      const overlay = document.getElementById("overlay");
+      const closeBtn = document.getElementById("closeBtn");
+
+      function openNav() {
+        sideNav.classList.add("open");
+        overlay.classList.add("active");
+      }
+
+      function closeNav() {
+        sideNav.classList.remove("open");
+        overlay.classList.remove("active");
+      }
+
+      hamburgerBtn.addEventListener("click", openNav);
+      closeBtn.addEventListener("click", closeNav);
+      overlay.addEventListener("click", closeNav);
+    </script>
+  </body>
+</html>
